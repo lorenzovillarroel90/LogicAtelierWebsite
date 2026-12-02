@@ -53,6 +53,7 @@ APP_STORE_IDS = {
     "gustglass": "6821880430",
     "spindlewatch": "6821881825",
 }
+LIVE_STORE_SLUGS = {"rayfold", "reedwake"}
 STORE_LABELS = {
     "en": "Open on the App Store",
     "es": "Abrir en el App Store",
@@ -383,8 +384,7 @@ def load_apps() -> dict[str, dict]:
             "headlines": {lang: json.loads(read_text(source / "screenshot-headlines" / f"{lang}.json"))["screenshots"] for lang in LANGS},
             "screenshot_files": PUZZLE_SCREENSHOT_FILES,
             "theme": THEMES[slug],
-            # The store CTA also requires a verified numeric ID and derived URL.
-            "store_live": False,
+            "store_live": slug in LIVE_STORE_SLUGS,
             "store_id": store_id,
             "store_url": f"https://apps.apple.com/app/id{store_id}" if store_id else None,
         }
@@ -412,8 +412,7 @@ def load_pocket_games(source_root: Path = ROOT) -> dict[str, dict]:
             "theme": {"accent": "#D7D998", "companion": "#7ABC86", "wash": "#EFF6E4", "ink": "#28413C"},
             "video": videos.get(brand),
             "website": {lang: json.loads(read_text(source / "website-content" / f"{lang}.json")) for lang in LANGS} if brand != "Reedwake" else None,
-            # A verified record ID never establishes public availability.
-            "store_live": False,
+            "store_live": slug in LIVE_STORE_SLUGS,
             "store_id": store_id,
             "store_url": f"https://apps.apple.com/app/id{store_id}" if store_id else None,
         }

@@ -71,10 +71,10 @@ remains committed so GitHub Pages does not need a build step.
   localized coming-soon label for unreleased apps.
 - Verified numeric App Store IDs are kept in `APP_STORE_IDS`; the generator
   derives `store_url` only when an ID exists. Apps without a verified ID must
-  keep both ID and URL absent. Every app currently has `store_live: False`.
-  After a listing is live, enable that app only after its ID and URL are
-  verified. The generator emits the CTA and JSON-LD `downloadUrl` only when
-  both the live switch and verified URL are present.
+  keep both ID and URL absent. Add a slug to `LIVE_STORE_SLUGS` once the listing
+  is live and its ID and URL are verified. The generator emits the CTA and
+  JSON-LD `downloadUrl` only when both the live switch and verified URL are
+  present.
 - Game-specific control, free/full-content and save text for the six additional games lives beside their listing in `website-content/<locale>.json`. The generator shares support/privacy layout and common verified StoreKit facts, while Reedwake retains its approved terms. Afterlight Run discloses local records/settings and no saved mid-run campaign.
 - Gem Bastion TD’s marketing page, its `#support` anchor and its adjacent
   `privacy.html` must match the corresponding storefront URLs in all five

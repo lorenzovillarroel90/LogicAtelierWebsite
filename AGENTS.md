@@ -35,14 +35,14 @@ editing it.
 
 - Never show the collection's internal studio name in user-facing copy.
 - Never invent App Store availability, prices, ratings, reviews, awards,
-  release dates, or support addresses. Apps currently use localized
-  “Coming soon on the App Store” text without a link.
+  release dates, or support addresses. Unreleased apps use localized
+  “Coming soon on the App Store” text.
 - `APP_STORE_IDS` contains only verified numeric IDs; `build.py` derives a
   `store_url` only when an ID exists. Apps without a verified ID must keep the
-  ID and URL absent. Every app currently has `store_live: False`. After a
-  listing is live, enable it only once its ID and URL are verified. The
-  generator must render a CTA and JSON-LD `downloadUrl` only when both the
-  live switch and verified URL are present.
+  ID and URL absent. Add a slug to `LIVE_STORE_SLUGS` once the listing is
+  live and its ID and URL are verified. The generator must render a CTA and
+  JSON-LD `downloadUrl` only when both the live switch and verified URL
+  are present.
 - Keep each app's privacy wording aligned with its shipped configuration. The
   LogicAtelier puzzle games use local progress/settings, Google Mobile Ads for
   free-user hints and selected interstitials, and StoreKit for Pro. PocketColor

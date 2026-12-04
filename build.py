@@ -52,8 +52,9 @@ APP_STORE_IDS = {
     "hushshore": "6820003410",
     "gustglass": "6821880430",
     "spindlewatch": "6821881825",
+    "gembastiontd": "6832470115",
 }
-LIVE_STORE_SLUGS = {"rayfold", "reedwake"}
+LIVE_STORE_SLUGS = {"rayfold", "reedwake", "gembastiontd"}
 STORE_LABELS = {
     "en": "Open on the App Store",
     "es": "Abrir en el App Store",
@@ -1057,7 +1058,15 @@ def main() -> None:
     ROOT = args.source_root.resolve()
     validate_sources(ROOT, require_all_media=args.require_all_media)
     videos = validate_owned_videos()
-    apps = {**load_apps(), **load_pocket_games(ROOT), gem_bastion.SLUG: gem_bastion.load_game(ROOT, LANGS, public_route, read_text)}
+    gem_slug = gem_bastion.SLUG
+    gem = gem_bastion.load_game(ROOT, LANGS, public_route, read_text)
+    store_id = APP_STORE_IDS.get(gem_slug)
+    gem.update(
+        store_id=store_id,
+        store_url=f"https://apps.apple.com/app/id{store_id}" if store_id else None,
+        store_live=gem_slug in LIVE_STORE_SLUGS,
+    )
+    apps = {**load_apps(), **load_pocket_games(ROOT), gem_slug: gem}
     if not deploy_site.is_dir():
         raise RuntimeError(f"Expected existing deployment directory at {deploy_site}; refusing to replace an unexpected path.")
 

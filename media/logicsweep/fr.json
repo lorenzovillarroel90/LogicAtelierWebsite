@@ -1,0 +1,44 @@
+{
+  "subtitle": "Logique et défi quotidien",
+  "promo": "Deux cases te font hésiter ? Repère les indices, découvre pourquoi un coup est sûr et teste tes déductions dans le défi du jour.",
+  "game": "Démineur pour iPhone et iPad",
+  "question": "Où placerais-tu le drapeau ?",
+  "solution": "Le 1 du centre indique une seule mine parmi les huit cases voisines. Seule la case en haut à droite est encore couverte. Place le drapeau ici.",
+  "modes": [
+    "Classique",
+    "Défi Quotidien",
+    "Donjon",
+    "Voir la solution",
+    "Comment commencer ?",
+    "Comment restaurer Purist ?",
+    "Qu’est-ce qui est gratuit ?"
+  ],
+  "intro": "Redécouvre le démineur classique avec des grilles qui se résolvent par la seule logique. Commence par une partie guidée, puis choisis une grille sans hasard ou une partie aléatoire.",
+  "daily": "Le défi quotidien démarre avec la même ouverture sûre pour tout le monde. Compare ton temps dans Game Center ou partage ton résultat en emoji sans révéler la solution.",
+  "dungeon": "Trouve l’escalier, récolte de l’or et choisis tes améliorations pour aller plus loin. Le chrono se met en pause quand tu quittes la grille.",
+  "help": [
+    "Touche une case pour la révéler. Le chiffre compte les mines voisines, diagonales comprises. Marque une mine avec un drapeau. Choisis Sans hasard en mode Classique ou recommence le tutoriel dans les réglages.",
+    "Dans les réglages, ouvre le Pack Purist et restaure les achats avec le compte Apple utilisé à l’origine. Les gemmes supplémentaires sont consommables et ne peuvent pas être restaurées.",
+    "Les grilles sans hasard sont gratuites. Une publicité facultative peut débloquer une explication si elle est disponible. L’achat unique du pack Purist supprime les publicités interstitielles, donne accès aux explications sans publicité, aux replays du mode Classique et au thème Cristal, et offre une fois 500 gemmes. Les gemmes supplémentaires sont vendues séparément."
+  ],
+  "privacy": [
+    "Comment LogicSweep traite les parties, les publicités, les achats et les demandes d’assistance.",
+    [
+      "Sur ton appareil",
+      "Aucun compte de jeu n’est requis. Les réglages, la progression, l’historique et les parties restent sur ton appareil. Supprimer l’app peut effacer ces données. Tu choisis de partager ou non tes résultats."
+    ],
+    [
+      "Services Apple",
+      "Si tu utilises Game Center, Apple traite ton identité de joueur et tes scores pour les classements. Apple gère les achats et leur restauration via StoreKit. LogicSweep vérifie les transactions pour accorder les achats sans recevoir les données de ta carte."
+    ],
+    [
+      "Publicité",
+      "Google Mobile Ads peut traiter l’adresse IP, la position approximative, les identifiants de l’appareil, les interactions publicitaires et les diagnostics pour afficher et mesurer les publicités et lutter contre la fraude. La personnalisation dépend des choix de consentement et de suivi. Consulte les options de confidentialité dans les réglages du jeu si disponibles ou modifie le suivi dans les réglages iOS."
+    ],
+    [
+      "Assistance",
+      "Les signalements sur GitHub sont publics et nécessitent un compte GitHub. Ne communique aucune donnée personnelle ou bancaire."
+    ]
+  ],
+  "board": "Grille de trois cases sur trois. Un 1 au centre. Seule la case en haut à droite est couverte."
+}

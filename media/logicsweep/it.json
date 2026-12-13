@@ -1,0 +1,44 @@
+{
+  "subtitle": "Logica e sfide quotidiane",
+  "promo": "Sei indeciso tra due caselle? Segui gli indizi, scopri perché una mossa è sicura e metti alla prova la tua logica nella sfida di oggi.",
+  "game": "Campo minato per iPhone e iPad",
+  "question": "Dove metteresti la bandiera?",
+  "solution": "L’1 al centro indica una sola mina tra le otto caselle vicine. Solo la casella in alto a destra è ancora coperta. Metti lì la bandiera.",
+  "modes": [
+    "Classico",
+    "Sfida Quotidiana",
+    "Dungeon",
+    "Vedi la soluzione",
+    "Come inizio?",
+    "Come ripristino Purist?",
+    "Cosa è gratuito?"
+  ],
+  "intro": "Riscopri il classico campo minato con griglie che puoi risolvere usando solo la logica. Inizia con una partita guidata e scegli se giocare senza dover indovinare o su una griglia casuale.",
+  "daily": "La sfida quotidiana inizia con la stessa apertura sicura per tutti. Confronta il tempo su Game Center o condividi il risultato con le emoji senza svelare la soluzione.",
+  "dungeon": "Trova le scale, raccogli oro e scegli i potenziamenti per scendere più in profondità. Il tempo si ferma quando lasci la griglia.",
+  "help": [
+    "Tocca una casella per scoprirla. Il numero indica le mine vicine, comprese le diagonali. Usa una bandiera per segnare una mina. Scegli Solo logica in Classico o ripeti il tutorial dalle impostazioni.",
+    "Apri il Pacchetto Purist nelle impostazioni e ripristina gli acquisti con l’account Apple originale. Le gemme extra sono consumabili e non si possono ripristinare.",
+    "Le griglie risolvibili con la logica sono gratuite. Se disponibile, puoi guardare un annuncio per sbloccare una spiegazione. Il pacchetto Purist è un acquisto unico che rimuove gli annunci interstiziali e include spiegazioni senza pubblicità, replay delle partite classiche, il tema Cristallo e 500 gemme una tantum. Le gemme extra si vendono separatamente."
+  ],
+  "privacy": [
+    "Come LogicSweep gestisce partite, pubblicità, acquisti e richieste di assistenza.",
+    [
+      "Sul dispositivo",
+      "Non serve un account di gioco. Impostazioni, progressi, cronologia e partite restano sul dispositivo. Eliminare l’app può cancellare questi dati. Decidi tu se condividere i risultati."
+    ],
+    [
+      "Servizi Apple",
+      "Se usi Game Center, Apple tratta la tua identità di giocatore e i punteggi per le classifiche. Apple gestisce acquisti e ripristini tramite StoreKit. LogicSweep verifica le transazioni per fornire gli acquisti e non riceve i dati della carta."
+    ],
+    [
+      "Pubblicità",
+      "Google Mobile Ads può trattare indirizzo IP, posizione approssimativa, identificatori del dispositivo, interazioni con gli annunci e dati diagnostici per mostrare e misurare gli annunci e prevenire frodi. Il consenso e il permesso di tracciamento influiscono sulla personalizzazione. Consulta le opzioni di privacy nelle impostazioni se disponibili o modifica il tracciamento nelle impostazioni iOS."
+    ],
+    [
+      "Assistenza",
+      "Le segnalazioni su GitHub sono pubbliche e richiedono un account GitHub. Non includere dati personali o di pagamento."
+    ]
+  ],
+  "board": "Griglia di tre per tre con un 1 al centro. Solo la casella in alto a destra è coperta."
+}

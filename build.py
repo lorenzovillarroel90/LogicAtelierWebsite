@@ -20,6 +20,7 @@ import uuid
 from pathlib import Path
 
 import gem_bastion
+import logicsweep
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +40,7 @@ APPROVED_POCKET_MEDIA = {"Reedwake", "AfterlightRun", "Mothline", "Brassbird", "
 PUZZLE_SCREENSHOT_FILES = ("01_core", "02_depth", "03_solved", "04_home")
 POCKET_SCREENSHOT_FILES = ("01_core", "02_world", "03_world", "04_depth", "05_solved", "06_home")
 APP_STORE_IDS = {
+    logicsweep.SLUG: "6761668127",
     "pipebloom": "6812988605",
     "knotide": "6812988563",
     "shaplet": "6812988920",
@@ -54,7 +56,7 @@ APP_STORE_IDS = {
     "spindlewatch": "6821881825",
     "gembastiontd": "6832470115",
 }
-LIVE_STORE_SLUGS = {"rayfold", "reedwake", "gembastiontd", "hushshore"}
+LIVE_STORE_SLUGS = {logicsweep.SLUG, "rayfold", "reedwake", "gembastiontd", "hushshore"}
 STORE_LABELS = {
     "en": "Open on the App Store",
     "es": "Abrir en el App Store",
@@ -64,6 +66,7 @@ STORE_LABELS = {
 }
 
 THEMES = {
+    logicsweep.SLUG: logicsweep.THEME,
     "evenbeam": {"accent": "#B4DE8D", "companion": "#61E4C5", "wash": "#F1F9E8", "ink": "#28413A"},
     "knotide": {"accent": "#83C8FF", "companion": "#BAABFF", "wash": "#EDF7FF", "ink": "#1F3E5A"},
     "pipebloom": {"accent": "#61E4C5", "companion": "#83C8FF", "wash": "#E8FBF6", "ink": "#195148"},
@@ -345,7 +348,7 @@ def public_name(app: dict, lang: str) -> str:
 
 
 def has_game_support(app: dict) -> bool:
-    return app["family"] in ("pocketcolor", gem_bastion.FAMILY)
+    return app["family"] in ("pocketcolor", gem_bastion.FAMILY, logicsweep.SLUG)
 
 
 def pocket_text(app: dict, lang: str) -> dict:
@@ -421,6 +424,8 @@ def load_pocket_games(source_root: Path = ROOT) -> dict[str, dict]:
 
 
 def app_icon_source(source_root: Path, app: dict) -> Path:
+    if app["family"] == logicsweep.SLUG:
+        return logicsweep.MEDIA / "icon.png"
     if app["family"] == gem_bastion.FAMILY:
         return source_root / gem_bastion.ICON
     if app.get("family") == "pocketcolor":
@@ -529,6 +534,8 @@ def make_footer(current: Path, lang: str, slug: str | None, apps: dict[str, dict
     footer_note = c["footer_note"]
     if slug and apps[slug]["family"] == "pocketcolor":
         footer_note = pocket_text(apps[slug], lang)["footer"]
+    elif slug == logicsweep.SLUG:
+        footer_note = apps[slug]["subtitle"][lang]
     elif slug == gem_bastion.SLUG:
         footer_note = gem_bastion.TEXT[lang]["footer"]
     links = [f'<a href="{esc(rel_href(current, SITE / route_file(lang))) }">{esc(c["all_games"])}</a>']
@@ -575,6 +582,8 @@ def app_card(current: Path, lang: str, app: dict, slug: str) -> str:
     icon = SITE / "assets" / "icons" / f"{slug}.png"
     theme = app["theme"]
     icon_alt = gem_bastion.TEXT[lang]["icon"] if slug == gem_bastion.SLUG else f'{app["name"][lang]} app icon'
+    if slug == logicsweep.SLUG:
+        icon_alt = ""
     return f'''<article class="game-card" style="--accent:{theme["accent"]};--companion:{theme["companion"]};--wash:{theme["wash"]}">
   <a class="game-card-link" href="{esc(rel_href(current, route))}"><img src="{esc(rel_href(current, icon))}" width="96" height="96" loading="lazy" alt="{esc(icon_alt)}"><span class="game-card-copy"><strong>{esc(public_name(app, lang))}</strong><span>{esc(app["subtitle"][lang])}</span><em>{esc(c["explore"])} <span aria-hidden="true">↗</span></em></span></a>
 </article>'''
@@ -595,8 +604,12 @@ def build_hub(lang: str, apps: dict[str, dict]) -> None:
         pocket_cards = "".join(app_card(current, lang, apps[slug], slug) for slug in pocket_slugs)
         pocket_section = f'''<section class="section" aria-labelledby="pocket-games-title"><div class="section-heading"><div><p class="eyebrow">{esc(p["journey_label"])}</p><h2 id="pocket-games-title">{esc(p["discover_title"])}</h2></div><p>{esc(p["discover_copy"])}</p></div><div class="game-grid">{pocket_cards}</div></section>'''
         privacy_links += "".join(f'<a href="{esc(rel_href(current, SITE / route_file(lang, slug, True)))}">{esc(public_name(apps[slug], lang))} · {esc(c["privacy"])}</a>' for slug in pocket_slugs)
-    gem_slug = gem_bastion.SLUG
-    gem_section = gem_bastion.discover_section(lang, app_card(current, lang, apps[gem_slug], gem_slug))
+    standalone = (gem_bastion.SLUG, logicsweep.SLUG)
+    other_cards = "".join(app_card(current, lang, apps[slug], slug) for slug in standalone)
+    gem_section = gem_bastion.discover_section(lang, other_cards)
+    for slug in standalone:
+        target = rel_href(current, SITE / route_file(lang, slug, True))
+        privacy_links += f'<a href="{esc(target)}">{esc(public_name(apps[slug], lang))} · {esc(c["privacy"])}</a>'
     content = f'''<section class="hub-hero"><div class="hero-grid"><div><p class="eyebrow">{esc(c["hub_eyebrow"])}</p><h1>{esc(c["hub_title"])}</h1><p class="lede">{esc(c["hub_lede"])}</p><a class="button button-primary" href="#games">{esc(c["games"])}</a></div><div class="orbit-art" aria-label="{esc(c["orbit_alt"])}"><span class="orbit orbit-a"></span><span class="orbit orbit-b"></span><span class="float-shape shape-a">✦</span><span class="float-shape shape-b">⌁</span><span class="float-shape shape-c">◆</span><span class="float-shape shape-d">●</span></div></div></section>
 <section class="section" id="games" aria-labelledby="games-title"><div class="section-heading"><div><p class="eyebrow">{esc(c["games"])}</p><h2 id="games-title">{esc(c["games_intro"])}</h2></div></div><div class="game-grid">{cards}</div></section>
 <section class="section soft-section" aria-labelledby="values-title"><div class="section-heading"><div><p class="eyebrow">{esc(c["collection"])}</p><h2 id="values-title">{esc(c["collection_title"])}</h2></div><p>{esc(c["collection_copy"])}</p></div><div class="value-grid"><article><strong>100</strong><h3>{esc(c["curated"])}</h3><p>{esc(c["curated_copy"])}</p></article><article><strong>∞</strong><h3>{esc(c["endless"])}</h3><p>{esc(c["endless_copy"])}</p></article><article><strong>◷</strong><h3>{esc(c["calm"])}</h3><p>{esc(c["calm_copy"])}</p></article></div></section>
@@ -709,6 +722,43 @@ def store_action(lang: str, app: dict) -> str:
     if app.get("store_live") and app.get("store_url"):
         return f'<a class="button button-primary" href="{esc(app["store_url"])}">{esc(STORE_LABELS[lang])}</a>'
     return f'<p class="coming"><span aria-hidden="true">●</span>{esc(COMMON[lang]["coming"])}</p>'
+
+
+def build_sweep_page(lang, apps, privacy):
+    app = apps[logicsweep.SLUG]
+    copy = app["website"][lang]
+    label = POCKET_TEXT[lang]["support_nav"]
+    current = SITE / route_file(lang, logicsweep.SLUG, privacy)
+    canonical = public_route(lang, logicsweep.SLUG, privacy)
+    image = BASE + "assets/icons/logicsweep.png"
+    structured = None
+    if privacy:
+        common = COMMON[lang]
+        title = common["privacy_title"].format(name=app["brand"])
+        description = copy["privacy"][0]
+        link = rel_href(current, SITE / route_file(lang, logicsweep.SLUG))
+        content = logicsweep.policy(copy, common, title, f'<a href="{esc(link)}#support">{esc(label)}</a>')
+    else:
+        def art(name):
+            return esc(rel_href(current, SITE / "assets" / logicsweep.SLUG / f"{name}.png"))
+
+        title = f'LogicSweep · {copy["game"]}'
+        description = copy["promo"]
+        contact = public_support_contact(lang, copy["privacy"][-1][1])
+        content = logicsweep.product(copy, label, store_action(lang, app), contact, art)
+        structured = {
+            "@context": "https://schema.org", "@type": "VideoGame", "name": app["brand"],
+            "operatingSystem": ["iOS", "iPadOS"], "url": canonical, "image": image,
+            "inLanguage": lang, "description": description,
+        }
+        if app.get("store_live") and app.get("store_url"):
+            structured["downloadUrl"] = app["store_url"]
+    html = page_shell(
+        current, lang, title, description, canonical, image, app["brand"],
+        logicsweep.SLUG, privacy, content, structured, apps,
+    )
+    current.parent.mkdir(parents=True, exist_ok=True)
+    current.write_text(html, encoding="utf-8")
 
 
 def build_gem_page(lang: str, app: dict, apps: dict[str, dict], privacy: bool = False) -> None:
@@ -1066,7 +1116,11 @@ def main() -> None:
         store_url=f"https://apps.apple.com/app/id{store_id}" if store_id else None,
         store_live=gem_slug in LIVE_STORE_SLUGS,
     )
-    apps = {**load_apps(), **load_pocket_games(ROOT), gem_slug: gem}
+    sweep = logicsweep.load(LANGS)
+    store_id = APP_STORE_IDS[logicsweep.SLUG]
+    sweep.update(store_id=store_id, store_url=f"https://apps.apple.com/app/id{store_id}",
+                 store_live=logicsweep.SLUG in LIVE_STORE_SLUGS)
+    apps = {**load_apps(), **load_pocket_games(ROOT), gem_slug: gem, logicsweep.SLUG: sweep}
     if not deploy_site.is_dir():
         raise RuntimeError(f"Expected existing deployment directory at {deploy_site}; refusing to replace an unexpected path.")
 
@@ -1074,8 +1128,9 @@ def main() -> None:
     SITE = staging
     try:
         copy_assets(apps)
+        logicsweep.copy_art(SITE)
         copy_video_assets(videos)
-        (SITE / "styles.css").write_text(STYLES + gem_bastion.STYLES, encoding="utf-8")
+        (SITE / "styles.css").write_text(STYLES + gem_bastion.STYLES + logicsweep.STYLES, encoding="utf-8")
         (SITE / "script.js").write_text(SCRIPT, encoding="utf-8")
         for lang in LANGS:
             build_hub(lang, apps)
@@ -1083,6 +1138,9 @@ def main() -> None:
                 if app["family"] == "pocketcolor":
                     build_pocket_app(lang, slug, app, apps)
                     build_pocket_privacy(lang, slug, app, apps)
+                elif app["family"] == logicsweep.SLUG:
+                    for privacy in (False, True):
+                        build_sweep_page(lang, apps, privacy)
                 elif app["family"] == gem_bastion.FAMILY:
                     build_gem_page(lang, app, apps)
                     build_gem_page(lang, app, apps, privacy=True)

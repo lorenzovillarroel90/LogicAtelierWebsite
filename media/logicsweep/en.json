@@ -1,0 +1,44 @@
+{
+  "subtitle": "No-guess puzzles & daily play",
+  "promo": "Stuck between two squares? Follow the clues on the board, learn why a move works and put your skills to the test in today’s challenge.",
+  "game": "Minesweeper for iPhone and iPad",
+  "question": "Where would you put the flag?",
+  "solution": "The 1 in the middle needs exactly one mine among its eight neighbours. Only the top right square is still covered. Flag it.",
+  "modes": [
+    "Classic",
+    "Daily Challenge",
+    "Dungeon",
+    "Show the answer",
+    "How do I start?",
+    "How do I restore Purist?",
+    "What is free?"
+  ],
+  "intro": "Play classic Minesweeper with boards you can solve by logic alone. Start with a guided puzzle, then choose No-Guess for a fair deduction or Random for a surprise.",
+  "daily": "Everyone gets the same Daily Challenge with a safe opening. Compare times in Game Center or share your result with emoji without giving away the solution.",
+  "dungeon": "Descend into the Dungeon. Find the stairs, collect gold and choose upgrades to keep your run alive. Your timer pauses when you leave the board.",
+  "help": [
+    "Tap to reveal a square. A number counts nearby mines, including diagonals. Use Flag to mark a mine. Pick No-Guess in Classic to practice, or replay the tutorial in Settings.",
+    "Open Settings, select the Purist Package and restore purchases using the original Apple Account. Extra Gems are consumable and cannot be restored.",
+    "Classic No-Guess is free. An optional rewarded ad can unlock an explanation when available. The one-time Purist Package removes interstitials, includes explanations without ads, unlocks Classic replays and the Crystal theme, and grants 500 Gems once. Extra Dungeon Gems are sold separately."
+  ],
+  "privacy": [
+    "How LogicSweep handles saved games, ads, purchases and support.",
+    [
+      "On your device",
+      "LogicSweep requires no game account. Settings, progress, match history and saved runs stay on your device. Deleting the app can remove this data. You decide whether to share results."
+    ],
+    [
+      "Apple services",
+      "If you use Game Center, Apple processes your player identity and scores for leaderboards. Apple handles purchases and restores through StoreKit. LogicSweep checks transactions to grant purchases and does not receive card details."
+    ],
+    [
+      "Advertising",
+      "Google Mobile Ads may process IP address, approximate location, device identifiers, ad interactions and diagnostics to serve and measure ads and prevent fraud. Consent and tracking choices affect personalization. Use privacy options in Settings where available, or change tracking permission in iOS Settings."
+    ],
+    [
+      "Support",
+      "Reports on GitHub are public and require a GitHub account. Do not include personal or payment details."
+    ]
+  ],
+  "board": "A three by three board. The centre shows 1. Only the top right square is covered."
+}

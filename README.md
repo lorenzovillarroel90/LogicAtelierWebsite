@@ -158,3 +158,14 @@ within the movie and records seconds/frame index in safe provenance. Hushshore
 uses the meaningful guardian/player frame at one second. This changes only the
 poster; no movie frames, transitions or cuts are removed. Existing valid durable
 movies/posters remain byte-for-byte unchanged when new games are imported.
+
+### LogicSweep
+
+The LogicSweep product, support and privacy routes use the five site languages.
+Edit the localized files in `media/logicsweep/` and the worked example in
+`logicsweep.py`. The app artwork comes from the LogicSweep asset catalog.
+The copy is based on the 2.0 storefront in the separate LogicSweep repository.
+The generator needs no external LogicSweep checkout. Rebuild with
+`python3 build.py --require-all-media` and verify the localized `logicsweep/`,
+`logicsweep/#support` and `logicsweep/privacy.html` routes. Check that the
+example reveals the upper-right flag and that the store link uses ID 6761668127.

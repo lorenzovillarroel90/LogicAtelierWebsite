@@ -1,0 +1,44 @@
+{
+  "subtitle": "Logikrätsel ohne Raten",
+  "promo": "Zwei Felder stehen zur Wahl? Entdecke, welche Zahlen dir den sicheren Zug verraten, und teste dein Können in der täglichen Herausforderung.",
+  "game": "Minesweeper für iPhone und iPad",
+  "question": "Wo würdest du die Flagge setzen?",
+  "solution": "Die 1 in der Mitte bedeutet, dass unter den acht Nachbarfeldern genau eine Mine liegt. Nur das Feld oben rechts ist noch verdeckt. Dort gehört die Flagge hin.",
+  "modes": [
+    "Klassisch",
+    "Tägliche Herausforderung",
+    "Verlies",
+    "Lösung anzeigen",
+    "Wie fange ich an?",
+    "Wie stelle ich Purist wieder her?",
+    "Was ist kostenlos?"
+  ],
+  "intro": "Spiele klassisches Minesweeper mit Feldern, die sich allein durch Logik lösen lassen. Starte mit einer geführten Partie und wähle danach zwischen Spielen ohne Raten und zufälligen Feldern.",
+  "daily": "Alle beginnen die tägliche Herausforderung mit derselben sicheren Eröffnung. Vergleiche deine Zeit im Game Center oder teile dein Ergebnis mit Emojis, ohne die Lösung zu verraten.",
+  "dungeon": "Finde die Treppe, sammle Gold und wähle Verbesserungen für die nächste Etage. Wenn du das Spielfeld verlässt, pausiert die Uhr.",
+  "help": [
+    "Tippe auf ein Feld, um es aufzudecken. Die Zahl zählt benachbarte Minen, auch diagonal. Markiere eine Mine mit einer Flagge. Wähle im klassischen Modus „Nur Logik“ oder wiederhole das Tutorial in den Einstellungen.",
+    "Öffne in den Einstellungen das Purist-Paket und stelle die Käufe mit dem ursprünglichen Apple Account wieder her. Zusätzliche Edelsteine sind Verbrauchsartikel und lassen sich nicht wiederherstellen.",
+    "Spiele ohne Raten sind kostenlos. Ein freiwilliges Werbevideo kann eine Erklärung freischalten, sofern verfügbar. Das einmalig erhältliche Purist-Paket entfernt Werbeunterbrechungen und bietet Erklärungen ohne Werbung, Wiederholungen klassischer Partien, das Kristall-Thema und einmalig 500 Edelsteine. Weitere Edelsteine sind separat erhältlich."
+  ],
+  "privacy": [
+    "Wie LogicSweep Spielstände, Werbung, Käufe und Supportanfragen verarbeitet.",
+    [
+      "Auf deinem Gerät",
+      "Du brauchst kein Spielkonto. Einstellungen, Fortschritt, Verlauf und Spielstände bleiben auf deinem Gerät. Beim Löschen der App können diese Daten verloren gehen. Du entscheidest, ob du Ergebnisse teilst."
+    ],
+    [
+      "Apple-Dienste",
+      "Wenn du Game Center nutzt, verarbeitet Apple deine Spieleridentität und Punkte für die Bestenlisten. Apple wickelt Käufe und Wiederherstellungen über StoreKit ab. LogicSweep prüft Transaktionen, um Käufe freizuschalten, und erhält keine Kartendaten."
+    ],
+    [
+      "Werbung",
+      "Google Mobile Ads kann IP-Adresse, ungefähren Standort, Gerätekennungen, Anzeigeninteraktionen und Diagnosedaten zur Auslieferung und Messung von Werbung und zur Betrugsprävention verarbeiten. Einwilligung und Tracking-Erlaubnis beeinflussen die Personalisierung. Nutze verfügbare Datenschutzoptionen im Spiel oder ändere die Tracking-Erlaubnis in den iOS-Einstellungen."
+    ],
+    [
+      "Support",
+      "Meldungen auf GitHub sind öffentlich und erfordern ein GitHub-Konto. Gib keine persönlichen Daten oder Zahlungsdaten an."
+    ]
+  ],
+  "board": "Drei mal drei Felder. In der Mitte steht eine 1. Nur das Feld oben rechts ist verdeckt."
+}

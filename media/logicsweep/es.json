@@ -1,0 +1,44 @@
+{
+  "subtitle": "Lógica sin azar y reto diario",
+  "promo": "¿Dudas entre dos casillas? Sigue las pistas del tablero, descubre por qué una jugada es segura y pon a prueba lo aprendido en el desafío de hoy.",
+  "game": "Buscaminas para iPhone y iPad",
+  "question": "¿Dónde pondrías la bandera?",
+  "solution": "El 1 del centro indica que hay una sola mina entre las ocho casillas que lo rodean. Solo queda tapada la de arriba a la derecha. Ahí va la bandera.",
+  "modes": [
+    "Clásico",
+    "Desafío Diario",
+    "Mazmorra",
+    "Ver la solución",
+    "¿Cómo empiezo?",
+    "¿Cómo restauro Purist?",
+    "¿Qué incluye la versión gratuita?"
+  ],
+  "intro": "Juega al buscaminas clásico con tableros que puedes resolver solo con lógica. Aprende con una partida guiada, elige un tablero sin azar o prueba una partida aleatoria.",
+  "daily": "El Desafío diario empieza con la misma apertura segura para todos. Compara tu tiempo en Game Center o comparte el resultado con emojis sin desvelar la solución.",
+  "dungeon": "Busca las escaleras, reúne oro y elige mejoras para llegar más lejos. El cronómetro de la incursión se detiene cuando sales del tablero.",
+  "help": [
+    "Toca una casilla para revelarla. El número indica cuántas minas hay alrededor, incluidas las diagonales. Usa Marcar para colocar una bandera. Prueba Solo lógica en Clásico o repite el tutorial desde Ajustes.",
+    "Abre Ajustes, elige el Paquete Purist y restaura las compras con la cuenta de Apple original. Las gemas adicionales son consumibles y no se pueden restaurar.",
+    "El modo Solo lógica es gratuito. Cuando haya un anuncio disponible, puedes verlo para desbloquear una explicación. El Paquete Purist es una compra única que elimina los anuncios intersticiales, incluye explicaciones sin anuncios, repeticiones de Clásico, el tema Cristal y 500 gemas por una sola vez. Las gemas adicionales se venden por separado."
+  ],
+  "privacy": [
+    "Cómo gestiona LogicSweep las partidas, los anuncios, las compras y las consultas de soporte.",
+    [
+      "En tu dispositivo",
+      "Puedes jugar sin crear una cuenta. Los ajustes, el progreso, el historial y las partidas guardadas se almacenan en tu dispositivo. Si eliminas la app, puedes perder estos datos. Tú eliges si compartes tus resultados."
+    ],
+    [
+      "Servicios de Apple",
+      "Si usas Game Center, Apple trata tu identidad de jugador y tus puntuaciones para las clasificaciones. Apple gestiona las compras y restauraciones mediante StoreKit. LogicSweep verifica las transacciones para entregar tus compras y no recibe datos de tu tarjeta."
+    ],
+    [
+      "Publicidad",
+      "Google Mobile Ads puede tratar la dirección IP, la ubicación aproximada, identificadores del dispositivo, interacciones con anuncios y datos de diagnóstico para mostrar y medir publicidad y prevenir el fraude. El consentimiento y el permiso de rastreo influyen en la personalización. Consulta las opciones de privacidad de Ajustes cuando estén disponibles o cambia el permiso de rastreo en los ajustes de iOS."
+    ],
+    [
+      "Soporte",
+      "Los informes en GitHub son públicos y requieren una cuenta de GitHub. Evita incluir datos personales o de pago."
+    ]
+  ],
+  "board": "Tablero de tres por tres. En el centro hay un 1 y solo queda cubierta la casilla superior derecha."
+}

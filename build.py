@@ -54,7 +54,7 @@ APP_STORE_IDS = {
     "spindlewatch": "6821881825",
     "gembastiontd": "6832470115",
 }
-LIVE_STORE_SLUGS = {"rayfold", "reedwake", "gembastiontd"}
+LIVE_STORE_SLUGS = {"rayfold", "reedwake", "gembastiontd", "hushshore"}
 STORE_LABELS = {
     "en": "Open on the App Store",
     "es": "Abrir en el App Store",

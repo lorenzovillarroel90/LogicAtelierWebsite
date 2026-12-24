@@ -1081,6 +1081,9 @@ def copy_video_assets(videos: dict[str, dict], output_root: Path | None = None) 
 
 
 def write_static_files(apps: dict[str, dict]) -> None:
+    # Keep the owner’s public Search Console verification through rebuilds.
+    for verification in (WEBSITE / "verification").glob("google*.html"):
+        shutil.copyfile(verification, SITE / verification.name)
     (SITE / "app-ads.txt").write_text("google.com, pub-8504168355168096, DIRECT, f08c47fec0942fa0\n", encoding="utf-8")
     (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
     routes = [public_route(lang) for lang in LANGS]

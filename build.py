@@ -814,10 +814,10 @@ def build_pocket_app(lang: str, slug: str, app: dict, apps: dict[str, dict]) -> 
             f'<article><strong>8</strong><h3>{esc(p["trials"])}</h3></article>',
             f'<article><strong>2</strong><h3>{esc(p["depths"])}</h3></article>',
         ])
-        free_copy = catalog_text("ios/PocketColor/Packages/Reedwake/Sources/ReedwakeKit/Resources/Reedwake.xcstrings", "Wakewater Gardens: the first six story crossings.", lang)
-        full_copy = catalog_text("ios/PocketColor/Packages/Reedwake/Sources/ReedwakeKit/Resources/Reedwake.xcstrings", "Unlock seven more regions, 42 more story crossings, all eight Tide Trials, and the complete story and ending.", lang)
-        move_copy = catalog_text("ios/PocketColor/Packages/Reedwake/Sources/ReedwakeKit/Resources/Reedwake.xcstrings", "D-pad moves Nim one tile per beat. Hold a direction to keep hopping. Reach the sun-tree at the far bank. There is no countdown or lives limit.", lang)
-        depth_copy = catalog_text("ios/PocketColor/Packages/Reedwake/Sources/ReedwakeKit/Resources/Reedwake.xcstrings", "A dives or rises. Root roofs block the top. Shallow shelves block the bottom. Find their openings and change layers BEFORE crossing. A arrows beside lanes show the open layer.", lang)
+        free_copy = catalog_text("ios/PocketColor/Packages/Reedwake/Sources/ReedwakeKit/Resources/Reedwake.xcstrings", "purchase.content.free", lang)
+        full_copy = catalog_text("ios/PocketColor/Packages/Reedwake/Sources/ReedwakeKit/Resources/Reedwake.xcstrings", "purchase.content.full", lang)
+        move_copy = catalog_text("ios/PocketColor/Packages/Reedwake/Sources/ReedwakeKit/Resources/Reedwake.xcstrings", "guide.movement.body", lang)
+        depth_copy = catalog_text("ios/PocketColor/Packages/Reedwake/Sources/ReedwakeKit/Resources/Reedwake.xcstrings", "guide.depth.body", lang)
         journey_copy = catalog_text("ios/PocketColor/Packages/Reedwake/Sources/ReedwakeKit/Resources/Reedwake.xcstrings", "X scouts both layers without losing time. START pauses. Settings offer gentle pace and quiet motion. The atlas has 48 story routes plus eight optional Tide Trials.", lang)
         free_intro = f'<p class="eyebrow">{esc(p["free_title"])}</p><h2 id="free-title">{esc(free_copy)}</h2><p>{esc(p["free_replay"])}</p>'
     else:
@@ -827,7 +827,7 @@ def build_pocket_app(lang: str, slug: str, app: dict, apps: dict[str, dict]) -> 
         move_copy, depth_copy = "", ""
         journey_copy = product["journey"]
         free_intro = f'<h2 id="free-title">{esc(p["free_title"])}</h2><p>{esc(free_copy)}</p>'
-    restore_action = catalog_text("ios/PocketColor/Packages/PocketCommerce/Sources/PocketCommerce/Resources/PocketCommerce.xcstrings", "Restore purchases", lang)
+    restore_action = catalog_text("ios/PocketColor/Packages/PocketCommerce/Sources/PocketCommerce/Resources/PocketCommerce.xcstrings", "presentation.restore.purchases", lang)
     faq = [
         (p["controls_q"], f'{esc(p["controls_a"])}<p>{esc(move_copy)}</p><p>{esc(depth_copy)}</p>'),
         (p["save_q"], esc(p["save_a"])),

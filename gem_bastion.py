@@ -10,6 +10,8 @@ FAMILY = "gem-bastion"
 ICON = "ios/GemBastionTD/App/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
 THEME = {"accent": "#8EEAC1", "companion": "#FFC27A", "wash": "#E9F8F0", "ink": "#174A3F"}
 GITHUB_POLICY = "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+PRODUCT_VERSION = "v1.2"
+POLICY_VERSION = "v1.3"
 
 STYLES = """
 .gem-hero { min-height: 0; }
@@ -37,7 +39,7 @@ TEXT = {
         "save": "How do I save and resume?",
         "tips": "Is the game free?",
         "warning": "Leave out personal and payment details.",
-        "privacy_intro": "How Gem Bastion TD handles game data, optional tips and requests for support.",
+        "privacy_intro": "What stays on your device, what you can share with Apple and how to manage those choices.",
         "collection": "Data collection",
         "payments": "Optional tips",
         "github_policy": "GitHub Privacy Statement",
@@ -50,7 +52,7 @@ TEXT = {
         "save": "¿Cómo guardo y continúo mi partida?",
         "tips": "¿El juego es gratis?",
         "warning": "Evita incluir datos personales o de pago.",
-        "privacy_intro": "Cómo gestiona Gem Bastion TD los datos de juego, las propinas opcionales y las solicitudes de asistencia.",
+        "privacy_intro": "Qué se guarda en tu dispositivo, qué puedes compartir con Apple y cómo cambiar tus preferencias.",
         "collection": "Recogida de datos",
         "payments": "Propinas opcionales",
         "github_policy": "Declaración de privacidad de GitHub",
@@ -63,7 +65,7 @@ TEXT = {
         "save": "Comment sauvegarder et reprendre ma partie ?",
         "tips": "Le jeu est-il gratuit ?",
         "warning": "Évitez d’inclure des données personnelles ou de paiement.",
-        "privacy_intro": "Comment Gem Bastion TD traite les données de jeu, les pourboires facultatifs et les demandes d’assistance.",
+        "privacy_intro": "Ce qui reste sur votre appareil, ce que vous pouvez partager avec Apple et comment modifier vos choix.",
         "collection": "Collecte de données",
         "payments": "Pourboires facultatifs",
         "github_policy": "Déclaration de confidentialité de GitHub",
@@ -76,7 +78,7 @@ TEXT = {
         "save": "Come si salva e si riprende la partita?",
         "tips": "Il gioco è gratuito?",
         "warning": "Evita di includere dati personali o di pagamento.",
-        "privacy_intro": "Come Gem Bastion TD gestisce i dati di gioco, le mance facoltative e le richieste di assistenza.",
+        "privacy_intro": "Cosa resta sul dispositivo, cosa puoi condividere con Apple e come cambiare le tue preferenze.",
         "collection": "Raccolta dei dati",
         "payments": "Mance facoltative",
         "github_policy": "Informativa sulla privacy di GitHub",
@@ -89,7 +91,7 @@ TEXT = {
         "save": "Wie speichere ich und spiele später weiter?",
         "tips": "Ist das Spiel kostenlos?",
         "warning": "Lass persönliche Daten und Zahlungsdaten weg.",
-        "privacy_intro": "Wie Gem Bastion TD mit Spieldaten, freiwilligen Trinkgeldern und Supportanfragen umgeht.",
+        "privacy_intro": "Was auf deinem Gerät bleibt, was du mit Apple teilen kannst und wie du deine Auswahl änderst.",
         "collection": "Datenerhebung",
         "payments": "Freiwillige Trinkgelder",
         "github_policy": "Datenschutzerklärung von GitHub",
@@ -99,7 +101,9 @@ TEXT = {
 
 
 def load_game(source_root, languages, public_route, read_text):
-    source = source_root / "AppStoreMetaData" / BRAND / "v1.0"
+    catalog = source_root / "AppStoreMetaData" / BRAND
+    source = catalog / PRODUCT_VERSION
+    services = catalog / POLICY_VERSION
     game = {
         "brand": BRAND,
         "family": FAMILY,
@@ -125,14 +129,18 @@ def load_game(source_root, languages, public_route, read_text):
             "support-url": landing + "#support",
         }
         for folder, url in urls.items():
-            field = source / folder / f"{lang}.txt"
-            if read_text(field) != url:
-                raise ValueError(f"{field} must match the website route {url!r}.")
+            for version in (source, services):
+                field = version / folder / f"{lang}.txt"
+                if read_text(field) != url:
+                    raise ValueError(f"{field} must match the website route {url!r}.")
 
-        field = source / "website-content" / f"{lang}.json"
+        field = services / "website-content" / f"{lang}.json"
         copy = json.loads(read_text(field))
         required = [copy.get(key) for key in ("controls", "save", "tips")]
-        required.extend(copy["privacy"].get(key) for key in ("collection", "device", "payments", "support"))
+        required.extend(copy["privacy"].get(key) for key in (
+            "collection", "device", "center", "cloud", "alerts", "alertTitle",
+            "controlsData", "controlTitle", "appleData", "payments", "support",
+        ))
         if any(not isinstance(value, str) or not value.strip() for value in required):
             raise ValueError(f"{field} must contain complete support and privacy text.")
         game["website"][lang] = copy
@@ -216,6 +224,10 @@ def privacy_content(app, lang, common, title, support_label, support_link):
     sections = (
         ("collection", labels["collection"], policy["collection"]),
         ("device", common["app_heading"], policy["device"]),
+        ("game-center", "Game Center", policy["center"]),
+        ("icloud", "iCloud", policy["cloud"]),
+        ("reminder", policy["alertTitle"], policy["alerts"]),
+        ("controls", policy["controlTitle"], policy["controlsData"]),
         ("payments", labels["payments"], policy["payments"]),
         ("website", common["website_heading"], common["website_body"]),
         ("support", support_label, policy["support"]),
@@ -244,6 +256,8 @@ def privacy_content(app, lang, common, title, support_label, support_link):
         <h2>{escape(common["links_heading"])}</h2>
         <ul>
           <li><a href="https://www.apple.com/legal/privacy/">{escape(common["apple_policy"])}</a></li>
+          <li><a href="https://www.apple.com/legal/privacy/data/{lang}/game-center/">Game Center</a></li>
+          <li><a href="https://privacy.apple.com/">{escape(policy["appleData"])}</a></li>
           <li><a href="{GITHUB_POLICY}">{escape(labels["github_policy"])}</a></li>
         </ul>
       </section>

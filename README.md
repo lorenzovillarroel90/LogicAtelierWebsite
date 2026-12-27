@@ -37,9 +37,11 @@ python3 Website/build.py
 
 The generator reads approved App Store metadata, four localized iPhone
 screenshots for each puzzle app, approved six-shot PocketColor matrices, and the
-matching app icons. Gem Bastion TD uses the metadata in
-`AppStoreMetaData/GemBastionTD/v1.0/`, including `website-content/<locale>.json`,
-and the app icon from `ios/GemBastionTD`. In a separate Website checkout, pass
+matching app icons. Under `AppStoreMetaData/GemBastionTD/`, Gem Bastion TD
+uses the live `v1.2` listing and `v1.3/website-content/<locale>.json` for help
+and privacy. Mark optional services with their first supported version.
+Update `PRODUCT_VERSION` in `gem_bastion.py` when the new listing goes live.
+The icon comes from `ios/GemBastionTD`. In a separate Website checkout, pass
 `--source-root /absolute/path/to/parent-repository` to the same generator.
 
 Product/help/privacy routes can be published before new game

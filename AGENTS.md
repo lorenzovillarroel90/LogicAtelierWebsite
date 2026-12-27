@@ -20,8 +20,8 @@ editing it.
   shots.
 - LogicAtelier icons come from their project asset catalogs. PocketColor icons
   come from `../ios/PocketColor/ios-projects/<Brand>/App/Assets.xcassets/`.
-- Gem Bastion TD uses its app icon from `../ios/GemBastionTD/`. Its listing and
-  localized support and privacy copy live in `../AppStoreMetaData/GemBastionTD/v1.0/`.
+- Gem Bastion TD uses its app icon from `../ios/GemBastionTD/`. See the [versioned
+  product, support and privacy sources](README.md#rebuilding) before updating them.
 - Approved English videos use the hash-pinned `approved-videos.json` owner and
   durable `media/` sources. Read [the import/policy workflow](README.md#approved-english-gameplay-media).
   Original deliveries/traces remain external; only approved web movie/poster
@@ -50,9 +50,9 @@ editing it.
   StoreKit only for an approved one-time entitlement. In both families the app
   does not receive payment-card data. Never copy the ad disclosure to a game
   that does not ship advertising.
-- Gem Bastion TD keeps saves and settings on device, has no ads, accounts or
-  analytics, and uses StoreKit only for three optional, repeatable developer
-  tips. The full game is free and tips confer no rewards or access.
+- Gem Bastion TD is free with local play, no ads or analytics and three optional
+  repeatable StoreKit tips with no rewards. Version 1.3 adds opt-in Game Center,
+  manual iCloud sync and local reminders. No developer account is required.
 - Localized app pages, support content, and privacy pages must use the approved
   locale's copy. Enabled galleries must use the complete reviewed screenshot
   matrix. PocketColor terminology should follow

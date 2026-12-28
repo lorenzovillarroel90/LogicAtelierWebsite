@@ -1,7 +1,7 @@
 # Puzzle worlds website
 
 Static marketing, support and privacy pages for the ten LogicAtelier puzzle
-games, the seven PocketColor adventures, and the standalone Gem Bastion TD.
+games, the eight PocketColor adventures, and the standalone Gem Bastion TD.
 
 ## Deployment
 
@@ -47,8 +47,8 @@ The icon comes from `ios/GemBastionTD`. In a separate Website checkout, pass
 Product/help/privacy routes can be published before new game
 media is approved: these pages show their real icon and approved localized copy,
 without an empty gallery, screenshot promise or placeholder. `APPROVED_POCKET_MEDIA`
-is the explicit reviewed-matrix owner; all seven PocketColor games have complete,
-lead-approved six-shot matrices in all five languages. Add a
+is the explicit reviewed-matrix owner; seven PocketColor games have complete,
+lead-approved six-shot matrices in all five languages. Midnight Line uses its icon and localized support and privacy pages until its gallery is approved. Add a
 game there after lead approval of all six shots in all five languages. Missing or
 empty approved sources still fail before replacing `site/`. Run
 `python3 Website/build.py --require-all-media` for the puzzle and PocketColor

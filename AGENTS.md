@@ -7,7 +7,7 @@ editing it.
 ## Source of truth
 
 - Product names, subtitles, descriptions, promotional text, and screenshot
-  headlines come from `../AppStoreMetaData/<Brand>/v1.0/` for both the ten
+  headlines come from `../AppStoreMetaData/<Brand>/v1.0/` for both the twelve
   LogicAtelier puzzle games and PocketColor games.
 - Puzzle screenshot sources are four iPhone captures at
   `../AppStoreScreenshots/<Brand>/v1.0/iPhone/<locale>/`. PocketColor game

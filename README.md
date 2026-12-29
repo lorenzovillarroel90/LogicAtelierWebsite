@@ -1,6 +1,6 @@
 # Puzzle worlds website
 
-Static marketing, support and privacy pages for the thirteen LogicAtelier puzzle
+Static marketing, support and privacy pages for the ten LogicAtelier puzzle
 games, the eight PocketColor adventures, and the standalone Gem Bastion TD.
 
 ## Deployment

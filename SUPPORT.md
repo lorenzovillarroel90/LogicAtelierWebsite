@@ -17,6 +17,8 @@ email address or publish private App Review contacts or `.env` values.
   [build.py](build.py). Game-specific FAQs and App Store Connect support URLs
   stay local to each game. Their public contact destination is shared.
 
+[Pearlune](https://lorenzovillarroel90.github.io/LogicAtelierWebsite/pearlune/#support) uses this public channel in all five languages.
+
 Gem Bastion TD uses this same contact on its [support page](https://lorenzovillarroel90.github.io/LogicAtelierWebsite/gembastiontd/#support).
 Its privacy page explains voluntary reports and links back to its support page.
 

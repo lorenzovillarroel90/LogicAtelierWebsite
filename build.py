@@ -40,6 +40,7 @@ APPROVED_POCKET_MEDIA = {"Reedwake", "AfterlightRun", "Mothline", "Brassbird", "
 PUZZLE_SCREENSHOT_FILES = ("01_core", "02_depth", "03_solved", "04_home")
 POCKET_SCREENSHOT_FILES = ("01_core", "02_world", "03_world", "04_depth", "05_solved", "06_home")
 APP_STORE_IDS = {
+    "pearlune": "6854560300",
     logicsweep.SLUG: "6761668127",
     "pipebloom": "6812988605",
     "knotide": "6812988563",
@@ -682,11 +683,11 @@ def build_privacy(lang: str, slug: str, app: dict, apps: dict[str, dict]) -> Non
     name = app["name"][lang]
     if slug == "pearlune":
         updated, note = {
-            "en": ("Last updated: December 30, 2026", "Your mosaic studio design is also saved on this device."),
-            "es": ("Última actualización: 30 de diciembre de 2026", "El diseño que creas en el taller de mosaicos también se guarda en este dispositivo."),
-            "fr": ("Dernière mise à jour : 30 décembre 2026", "Votre création dans l’atelier de mosaïques reste aussi sur cet appareil."),
-            "it": ("Ultimo aggiornamento: 30 dicembre 2026", "Anche il disegno creato nel laboratorio di mosaici viene salvato su questo dispositivo."),
-            "de": ("Stand: 30. Dezember 2026", "Auch der Entwurf aus der Mosaikwerkstatt wird auf diesem Gerät gespeichert."),
+            "en": ("Last updated: December 31, 2026", "Your draft and mosaic collection are stored on this device. When you choose to share a puzzle, the link or file contains only the tile layout. Your saved name and progress stay private."),
+            "es": ("Última actualización: 31 de diciembre de 2026", "El borrador y la colección de mosaicos se guardan en este dispositivo. Si decides compartir un puzle, el enlace o archivo solo incluye la distribución de las piezas. El nombre que le diste y tu progreso quedan en privado."),
+            "fr": ("Dernière mise à jour : 31 décembre 2026", "Votre brouillon et votre collection de mosaïques restent sur cet appareil. Si vous partagez un puzzle, le lien ou le fichier contient uniquement la disposition des pièces. Le titre choisi et votre progression restent privés."),
+            "it": ("Ultimo aggiornamento: 31 dicembre 2026", "La bozza e la raccolta di mosaici restano su questo dispositivo. Se condividi un mosaico, il link o il file contiene solo la disposizione dei pezzi. Il nome scelto e i tuoi progressi restano privati."),
+            "de": ("Stand: 31. Dezember 2026", "Dein Entwurf und deine Mosaiksammlung bleiben auf diesem Gerät. Wenn du ein Rätsel teilst, enthält der Link oder die Datei nur die Anordnung der Teile. Der gewählte Titel und dein Fortschritt bleiben privat."),
         }[lang]
         c = dict(c, privacy_updated=updated, app_body=f"{c['app_body']} {note}")
     title = c["privacy_title"].format(name=name)

@@ -35,10 +35,10 @@ From the parent repository on macOS:
 python3 Website/build.py
 ```
 
-The generator reads approved App Store metadata, four localized iPhone
+The generator reads approved App Store metadata (Rayfold pins its public v1.2 listing and screenshots in `PUZZLE_STORE_VERSIONS`), four localized iPhone
 screenshots for each puzzle app, approved six-shot PocketColor matrices, and the
 matching app icons. Under `AppStoreMetaData/GemBastionTD/`, Gem Bastion TD
-uses the live `v1.2` listing and `v1.3/website-content/<locale>.json` for help
+uses the live `v1.4` listing and `v1.3/website-content/<locale>.json` for help
 and privacy. Mark optional services with their first supported version.
 Update `PRODUCT_VERSION` in `gem_bastion.py` when the new listing goes live.
 The icon comes from `ios/GemBastionTD`. In a separate Website checkout, pass
@@ -61,7 +61,7 @@ remains committed so GitHub Pages does not need a build step.
 ## Content and localization rules
 
 - Keep product names, subtitles, descriptions, and screenshot headlines in
-  sync with `../AppStoreMetaData/<Brand>/v1.0/`. PocketColor cards, navigation,
+  sync with `../AppStoreMetaData/<Brand>/v1.0/` or the explicit public release pinned in `PUZZLE_STORE_VERSIONS`. PocketColor cards, navigation,
   headings and shared help/privacy labels use the approved locale’s `app-name`
   through `public_name`; internal brand folders/slugs are only routing identities.
 - Every language has the puzzle hub, the app pages, and matching privacy pages.

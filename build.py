@@ -57,7 +57,10 @@ APP_STORE_IDS = {
     "spindlewatch": "6821881825", "midnightline": "6853298432",
     "gembastiontd": "6832470115",
 }
-LIVE_STORE_SLUGS = {logicsweep.SLUG, "rayfold", "reedwake", "gembastiontd", "hushshore"}
+# Public App Store listings verified on 2027-01-02.
+LIVE_STORE_SLUGS = {logicsweep.SLUG, "rayfold", "reedwake", "gembastiontd", "hushshore", "mossbell", "zephyrpost", "midnightline"}
+# Pin approved storefront metadata and screenshots to the public release.
+PUZZLE_STORE_VERSIONS = {"Rayfold": "v1.2"}
 STORE_LABELS = {
     "en": "Open on the App Store",
     "es": "Abrir en el App Store",
@@ -379,7 +382,7 @@ def read_text(path: Path) -> str:
 def load_apps() -> dict[str, dict]:
     apps = {}
     for brand, slug in zip(BRANDS, SLUGS):
-        source = ROOT / "AppStoreMetaData" / brand / "v1.0"
+        source = ROOT / "AppStoreMetaData" / brand / PUZZLE_STORE_VERSIONS.get(brand, "v1.0")
         store_id = APP_STORE_IDS.get(slug)
         apps[slug] = {
             "brand": brand,
@@ -442,7 +445,7 @@ def app_icon_source(source_root: Path, app: dict) -> Path:
 
 
 def app_screenshot_source(source_root: Path, app: dict, lang: str, filename: str) -> Path:
-    return source_root / "AppStoreScreenshots" / app["brand"] / "v1.0" / "iPhone" / lang / f"{filename}.png"
+    return source_root / "AppStoreScreenshots" / app["brand"] / PUZZLE_STORE_VERSIONS.get(app["brand"], "v1.0") / "iPhone" / lang / f"{filename}.png"
 
 
 def route_file(lang: str, slug: str | None = None, privacy: bool = False) -> Path:
@@ -664,11 +667,23 @@ def build_app(lang: str, slug: str, app: dict, apps: dict[str, dict]) -> None:
             "it": "Non includere dati personali o di pagamento.",
         }[lang]
         help_panel = f'<section class="section" id="support">{public_support_contact(lang, warning)}</section>'
-    content = f'''<section class="app-hero"><div class="app-hero-grid"><div class="app-hero-copy"><div class="app-title"><img src="{esc(rel_href(current, icon))}" width="88" height="88" alt="{esc(f'{name} app icon')}"><div><p class="eyebrow">{esc(public_name(app, lang))}</p><h1>{esc(name)}</h1></div></div><p class="lede">{esc(intro)}</p>{store_cta}</div><div class="hero-shot-wrap"><div class="hero-ring" aria-hidden="true"></div><div class="hero-shot"><img src="{esc(rel_href(current, hero_image))}" width="720" height="1564" alt="{esc(hero_alt)}"></div></div></div></section>
-<section class="section" aria-labelledby="idea-title"><div class="split"><div><p class="eyebrow">{esc(c["how"])}</p><h2 id="idea-title">{esc(body_one)}</h2><p class="body-copy">{esc(body_two)}</p></div><div class="feature-panel"><h3>{esc(section_title.title())}</h3><ul class="checklist">{bullet_html}</ul></div></div></section>
+    if slug == "rayfold":
+        paragraphs = app["description"][lang].split("\n\n")
+        cards = []
+        for block in paragraphs[2:-1]:
+            heading, body = block.split("\n", 1)
+            cards.append(f'<article><h3>{esc(heading.title())}</h3><p>{esc(body)}</p></article>')
+        game_details = f'<section class="section" aria-labelledby="idea-title"><div class="section-heading"><div><p class="eyebrow">{esc(c["how"])}</p><h2 id="idea-title">{esc(app["subtitle"][lang])}</h2></div><p>{esc(paragraphs[1])}</p></div><div class="value-grid">{"".join(cards)}</div></section>'
+        free_copy = paragraphs[-1]
+    else:
+        game_details = f'''<section class="section" aria-labelledby="idea-title"><div class="split"><div><p class="eyebrow">{esc(c["how"])}</p><h2 id="idea-title">{esc(body_one)}</h2><p class="body-copy">{esc(body_two)}</p></div><div class="feature-panel"><h3>{esc(section_title.title())}</h3><ul class="checklist">{bullet_html}</ul></div></div></section>
 <section class="section soft-section" aria-labelledby="collection-title"><div class="section-heading"><div><p class="eyebrow">{esc(c["collection"])}</p><h2 id="collection-title">{esc(c["collection_title"])}</h2></div><p>{esc(c["collection_copy"])}</p></div><div class="value-grid"><article><strong>100</strong><h3>{esc(c["curated"])}</h3><p>{esc(c["curated_copy"])}</p></article><article><strong>∞</strong><h3>{esc(c["endless"])}</h3><p>{esc(c["endless_copy"])}</p></article><article><strong>↺</strong><h3>{esc(c["calm"])}</h3><p>{esc(c["calm_copy"])}</p></article></div></section>
+'''
+        free_copy = c["free_copy"]
+    content = f'''<section class="app-hero"><div class="app-hero-grid"><div class="app-hero-copy"><div class="app-title"><img src="{esc(rel_href(current, icon))}" width="88" height="88" alt="{esc(f'{name} app icon')}"><div><p class="eyebrow">{esc(public_name(app, lang))}</p><h1>{esc(name)}</h1></div></div><p class="lede">{esc(intro)}</p>{store_cta}</div><div class="hero-shot-wrap"><div class="hero-ring" aria-hidden="true"></div><div class="hero-shot"><img src="{esc(rel_href(current, hero_image))}" width="720" height="1564" alt="{esc(hero_alt)}"></div></div></div></section>
+{game_details}
 <section class="section shots-section" aria-labelledby="screens-title"><div class="section-heading"><div><p class="eyebrow">{esc(c["screens"])}</p><h2 id="screens-title">{esc(c["screens"])}</h2></div><p>{esc(c["screens_intro"])}</p></div><div class="shots-grid">{screenshot_cards(current, lang, slug, app, c)}</div></section>
-<section class="section" aria-labelledby="pro-title"><div class="pro-panel"><div><p class="eyebrow">{esc(c["free_pro"])}</p><h2 id="pro-title">{esc(c["free_pro"])}</h2><p>{esc(c["free_copy"])}</p></div><div class="pro-card"><span>PRO</span><p>{esc(c["pro_copy"])}</p></div></div></section>
+<section class="section" aria-labelledby="pro-title"><div class="pro-panel"><div><p class="eyebrow">{esc(c["free_pro"])}</p><h2 id="pro-title">{esc(c["free_pro"])}</h2><p>{esc(free_copy)}</p></div><div class="pro-card"><span>PRO</span><p>{esc(c["pro_copy"])}</p></div></div></section>
 {help_panel}<section class="section soft-section" aria-labelledby="other-title"><div class="section-heading"><div><p class="eyebrow">{esc(c["other"])}</p><h2 id="other-title">{esc(c["other"])}</h2></div><p>{esc(c["other_intro"])}</p></div><div class="game-grid other-grid">{other}</div></section>'''
     jsonld = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": name, "applicationCategory": "PuzzleGame", "operatingSystem": "iOS", "description": description, "image": og, "url": public_route(lang, slug), "inLanguage": lang}
     if app["store_live"] and app["store_url"]:
@@ -909,7 +924,7 @@ def validate_sources(source_root: Path = ROOT, require_all_media: bool = False) 
     required: list[Path] = []
     required.append(source_root / gem_bastion.ICON)
     for brand in BRANDS:
-        metadata = source_root / "AppStoreMetaData" / brand / "v1.0"
+        metadata = source_root / "AppStoreMetaData" / brand / PUZZLE_STORE_VERSIONS.get(brand, "v1.0")
         for kind in ("app-name", "subtitle", "promotional-text", "app-description"):
             required.extend(metadata / kind / f"{lang}.txt" for lang in LANGS)
         required.extend(metadata / "screenshot-headlines" / f"{lang}.json" for lang in LANGS)

@@ -7,10 +7,10 @@ editing it.
 ## Source of truth
 
 - Product names, subtitles, descriptions, promotional text, and screenshot
-  headlines come from `../AppStoreMetaData/<Brand>/v1.0/` for both the thirteen
+  headlines come from `../AppStoreMetaData/<Brand>/v1.0/` (or the explicitly verified public version pinned in `PUZZLE_STORE_VERSIONS`) for both the thirteen
   LogicAtelier puzzle games and PocketColor games.
 - Puzzle screenshot sources are four iPhone captures at
-  `../AppStoreScreenshots/<Brand>/v1.0/iPhone/<locale>/`. PocketColor game
+  `../AppStoreScreenshots/<Brand>/v1.0/iPhone/<locale>/` (or the same pinned public version). PocketColor game
   pages use reviewed six-shot matrices; only games in `APPROVED_POCKET_MEDIA`
   render a gallery. Complete product/help/privacy copy and icons may ship before
   new media approval, with no placeholder or empty gallery promise. Reedwake's

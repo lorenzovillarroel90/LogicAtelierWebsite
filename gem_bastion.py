@@ -10,7 +10,7 @@ FAMILY = "gem-bastion"
 ICON = "ios/GemBastionTD/App/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
 THEME = {"accent": "#8EEAC1", "companion": "#FFC27A", "wash": "#E9F8F0", "ink": "#174A3F"}
 GITHUB_POLICY = "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
-PRODUCT_VERSION = "v1.2"
+PRODUCT_VERSION = "v1.4"
 POLICY_VERSION = "v1.3"
 
 STYLES = """

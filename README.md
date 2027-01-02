@@ -38,7 +38,7 @@ python3 Website/build.py
 The generator reads approved App Store metadata (Rayfold pins its public v1.2 listing and screenshots in `PUZZLE_STORE_VERSIONS`), four localized iPhone
 screenshots for each puzzle app, approved six-shot PocketColor matrices, and the
 matching app icons. Under `AppStoreMetaData/GemBastionTD/`, Gem Bastion TD
-uses the live `v1.4` listing and `v1.3/website-content/<locale>.json` for help
+uses the live `v1.5` listing and `v1.3/website-content/<locale>.json` for help
 and privacy. Mark optional services with their first supported version.
 Update `PRODUCT_VERSION` in `gem_bastion.py` when the new listing goes live.
 The icon comes from `ios/GemBastionTD`. In a separate Website checkout, pass
